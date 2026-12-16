@@ -208,6 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
       // Clipboard may be blocked in some contexts; still open Instagram
     }
 
-    window.open('https://instagram.com/modastudio.kb', '_blank', 'noopener');
+    window.open('https://ig.me/m/modastudio.kb', '_blank', 'noopener');
   });
 });
