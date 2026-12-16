@@ -913,6 +913,61 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+  .announcement-bar {
+    font-size: 11px;
+    padding: 8px 12px;
+    letter-spacing: 0.04em;
+  }
+  .header-inner {
+    height: 64px;
+    gap: 10px;
+  }
+  .brand-vector {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 14px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .btn-header-cta {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .lang-select {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+  .hero-slide {
+    min-height: 360px;
+    padding: 40px 0;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+  .section {
+    padding: 40px 0;
+  }
+  .section-header {
+    margin-bottom: 24px;
+  }
+  .featured-grid {
+    gap: 24px;
+  }
+  .featured-details h2 {
+    font-size: 26px;
+  }
   .card-grid--4,
   .footer-grid,
   .form-row {
