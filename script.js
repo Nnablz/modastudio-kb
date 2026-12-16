@@ -60,16 +60,25 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const langSelect = document.getElementById('langSelect');
-  langSelect?.addEventListener('change', (e) => {
-    const lang = e.target.value;
+
+  function applyLanguage(lang) {
     if (!translations[lang]) return;
     document.documentElement.lang = lang;
+    if (langSelect) langSelect.value = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
       if (translations[lang][key]) {
         el.innerHTML = translations[lang][key];
       }
     });
+  }
+
+  // Auto-detect device language (Indonesian -> 'id', otherwise 'en')
+  const deviceLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  applyLanguage(deviceLang.startsWith('id') ? 'id' : 'en');
+
+  langSelect?.addEventListener('change', (e) => {
+    applyLanguage(e.target.value);
   });
 
   // Dropdown menu
