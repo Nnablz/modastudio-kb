@@ -26,7 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bookingEyebrow: 'RESERVATION',
       bookingTitle: 'Book Your Slot',
       bookingSub: 'Send your booking details directly to our Instagram DM (@modastudio.kb) for fast confirmation.',
-      bookingSubmit: 'Send Booking via Instagram'
+      bookingSubmit: 'Send Booking via Instagram',
+      bookingHint: 'Booking details are copied automatically — just paste & send in Instagram DM.'
     },
     id: {
       announcement: 'PROMO AKHIR TAHUN: DISKON 15% SEMUA LAYANAN HINGGA 1 JANUARI • DROP-OFF BANDUNG & KIRIM SELURUH INDONESIA',
@@ -53,7 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bookingEyebrow: 'RESERVASI',
       bookingTitle: 'Booking Slot Kamu',
       bookingSub: 'Kirim detail booking langsung ke DM Instagram kami (@modastudio.kb) untuk konfirmasi cepat.',
-      bookingSubmit: 'Kirim Booking via Instagram'
+      bookingSubmit: 'Kirim Booking via Instagram',
+      bookingHint: 'Detail booking otomatis tersalin — tinggal paste & kirim di DM Instagram.'
     }
   };
 
