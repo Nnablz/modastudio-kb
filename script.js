@@ -202,6 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let selectedLayout = '60% / 65% (Rp 225.000)';
 
   variantBtns.forEach((btn) => {
+    if (btn.dataset.img) {
+      const preload = new Image();
+      preload.src = btn.dataset.img;
+    }
     btn.addEventListener('click', () => {
       variantBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
