@@ -1,4 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // First-visit welcome animation (skipped on reload)
+  const welcomeOverlay = document.getElementById('welcomeOverlay');
+  if (welcomeOverlay && !localStorage.getItem('moda_welcomed')) {
+    welcomeOverlay.hidden = false;
+    localStorage.setItem('moda_welcomed', '1');
+    setTimeout(() => {
+      welcomeOverlay.classList.add('fade-out');
+      setTimeout(() => {
+        welcomeOverlay.hidden = true;
+      }, 650);
+    }, 1400);
+  }
+
   // Language switcher (EN / ID)
   const translations = {
     en: {

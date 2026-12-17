@@ -898,6 +898,62 @@ textarea {
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* First-Visit Welcome Overlay */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #0f1111;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.welcome-overlay[hidden] {
+  display: none;
+}
+
+.welcome-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  text-align: center;
+  animation: welcomePop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.welcome-logo {
+  margin-bottom: 16px;
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.welcome-sub {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+@keyframes welcomePop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Scroll Reveal Animations */
 .reveal {
   opacity: 0;
