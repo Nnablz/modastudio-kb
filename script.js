@@ -81,6 +81,34 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLanguage(e.target.value);
   });
 
+  // Scroll-reveal animations
+  const revealTargets = document.querySelectorAll(
+    '.section-header, .product-card, .featured-visual, .featured-details, .sop-card, .booking-form'
+  );
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal');
+    if (el.classList.contains('product-card') || el.classList.contains('sop-card')) {
+      el.style.transitionDelay = `${(idx % 4) * 80}ms`;
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
   // Dropdown menu
   const dropdown = document.querySelector('.nav-dropdown');
   const dropdownToggle = document.querySelector('.dropdown-toggle');
