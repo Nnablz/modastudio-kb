@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // First-visit welcome animation (skipped on reload)
+  // First-visit / per-session welcome animation (skipped on reload, plays again when reopened)
   const welcomeOverlay = document.getElementById('welcomeOverlay');
-  if (welcomeOverlay && !localStorage.getItem('moda_welcomed')) {
+  if (welcomeOverlay && !sessionStorage.getItem('moda_welcomed')) {
     welcomeOverlay.hidden = false;
-    localStorage.setItem('moda_welcomed', '1');
+    sessionStorage.setItem('moda_welcomed', '1');
     setTimeout(() => {
       welcomeOverlay.classList.add('fade-out');
       setTimeout(() => {
