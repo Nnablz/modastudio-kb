@@ -683,6 +683,12 @@ textarea {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.featured-box img.is-switching {
+  opacity: 0;
+  transform: scale(0.97);
 }
 
 .featured-box .badge-pill {

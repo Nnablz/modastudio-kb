@@ -206,9 +206,13 @@ document.addEventListener('DOMContentLoaded', () => {
       variantBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       selectedLayout = btn.dataset.layout || selectedLayout;
-      if (bundleImage && btn.dataset.img) {
-        bundleImage.src = btn.dataset.img;
-        bundleImage.alt = `Full Mod Bundle ${btn.textContent.trim()} Keyboard`;
+      if (bundleImage && btn.dataset.img && bundleImage.getAttribute('src') !== btn.dataset.img) {
+        bundleImage.classList.add('is-switching');
+        setTimeout(() => {
+          bundleImage.src = btn.dataset.img;
+          bundleImage.alt = `Full Mod Bundle ${btn.textContent.trim()} Keyboard`;
+          bundleImage.classList.remove('is-switching');
+        }, 180);
       }
       if (bundlePrice && btn.dataset.price) {
         bundlePrice.textContent = btn.dataset.price;
